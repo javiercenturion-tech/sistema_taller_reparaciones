@@ -1,0 +1,26 @@
+DECISIONES DE DISEÑO - SISTEMA DE GESTIÓN DE REPARACIONES
+
+1. Por qué usé una clase abstracta Dispositivo y subclases
+Hice una clase abstracta llamada Dispositivo porque todos los equipos que entran al taller tienen los mismos datos: código de orden, cliente, marca, modelo y horas estimadas. Al ponerlos en la clase padre, no tuve que repetir los atributos ni las validaciones en cada tipo de equipo.
+Lo que cambia según el equipo (las unidades de trabajo, el tipo y el cálculo del costo) lo resuelven Celular, Notebook y Consola, cada una a su manera. Así, para calcular el costo no necesito usar if preguntando qué tipo de equipo es.
+
+2. Por qué usé interfaces
+Usé dos interfaces: Presupuestable (calcularCosto) y Mostrable (mostrarDatos). Sirven para indicar qué cosas tiene que saber hacer un dispositivo. Dispositivo implementa las dos: mostrarDatos está hecho una sola vez en la clase padre porque es igual para todos, y calcularCosto lo hace cada subclase con su propia tarifa.
+
+3. Cómo organicé los paquetes
+Separé el código en paquetes para que sea más ordenado:
+- model: Dispositivo y sus subclases.
+- interfaces: Presupuestable y Mostrable.
+- service: Taller, que tiene las reglas del taller y la lista de dispositivos.
+- exceptions: las excepciones que creé.
+- app: Main, que tiene el menú y la interacción con el usuario.
+De esta forma es más fácil encontrar cada clase y hacer cambios.
+
+4. Cómo manejé la capacidad del taller y las validaciones
+En Taller guardo los dispositivos en un ArrayList<Dispositivo>, porque la cantidad cambia cuando se registran y se entregan equipos. Para controlar la capacidad sumo las unidades que ocupa cada uno (1 el celular, 2 la notebook y 4 la consola).
+Cuando se crea un dispositivo se revisa que no haya campos vacíos y que las horas sean mayores a cero, y cuando se crea el taller, que la capacidad sea mayor a cero. Antes de registrar una orden, Taller revisa que el código no esté repetido y que haya lugar. Si algo está mal, se lanza una excepción antes de agregar el dispositivo, así la lista no queda con datos incorrectos. Cuando se entrega un equipo, se saca de la lista y sus unidades quedan libres.
+
+5. Cómo manejé las excepciones
+Creé cuatro excepciones propias (HorasInvalidasException, OrdenDuplicadaException, CapacidadTallerInsuficienteException y OrdenNoEncontradaException) porque cada una representa un error concreto del taller y se entiende mejor qué pasó.
+También usé excepciones de Java: IllegalArgumentException para campos vacíos, capacidad menor o igual a cero o un tipo de dispositivo que no existe, y NumberFormatException cuando se escribe texto donde va un número.
+En Main las atrapo con try-catch para mostrar un mensaje claro y que el programa siga funcionando.
