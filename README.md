@@ -22,4 +22,4 @@ Aplicación desarrollada en Java para administrar órdenes de reparación de dis
 
 ## Repositorio
 El código fuente y el historial de versiones se encuentran en el repositorio Git del proyecto:
-https://github.com/TU-USUARIO/sistema_taller_reparaciones.git
+https://github.com/javiercenturion-tech/sistema_taller_reparaciones
